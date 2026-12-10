@@ -1,0 +1,16 @@
+# Shadow Stalker: Stealth Ops
+
+A complete, modular 2D top-down stealth action game built with HTML5, CSS3, JavaScript, and Phaser 3.
+
+## Project Structure
+- `index.html` — Main entry point, HUD, and modal overlays
+- `style.css` — Responsive mobile & desktop UI styling
+- `audio.js` — Synthesized Web Audio API music and sound effects
+- `level.js` — Deterministic 50-level generator with BFS solvability check & A* pathfinder
+- `player.js` — Assassin operative logic, animations, and 5 unlockable suits
+- `enemy.js` — Guard AI state machine (Patrol, Idle, Suspicious, Chase, Search, Defeated) & raycasted vision cones
+- `ui.js` — Progression system, `localStorage` persistence, daily rewards, and menus
+- `game.js` — Phaser 3 scene setup, hybrid controls (Tap-to-move, Virtual Joystick, WASD/Arrows), and combat loop
+
+## How to Run
+Open `index.html` in any modern desktop or mobile browser (or serve via a local HTTP server).

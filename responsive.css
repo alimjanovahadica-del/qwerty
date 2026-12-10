@@ -1,0 +1,74 @@
+/* VELOCITY DEFENSE — Responsive Rules (Tablet, Laptop & Mobile) */
+
+@media (max-width: 1220px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger-btn {
+    display: inline-flex;
+  }
+
+  .filter-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    padding: 0 14px;
+    min-height: 62px;
+  }
+
+  .brand-logo__sub {
+    display: none;
+  }
+
+  .section-shell {
+    padding: 40px 14px;
+  }
+
+  .hero-section {
+    min-height: 520px;
+    height: auto;
+  }
+
+  .hero-content {
+    padding: 44px 16px 88px;
+  }
+
+  .hero-meta-strip {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-list {
+    grid-template-columns: 1fr;
+  }
+
+  .icon-btn--ai span {
+    display: none;
+  }
+
+  .modal-dialog {
+    padding: 18px;
+  }
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shadow Stalker: Stealth Ops</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- MAIN MENU OVERLAY -->
+  <div id="main-menu" class="overlay active">
+    <div class="menu-card">
+      <div class="badge">TACTICAL STEALTH ACTION</div>
+      <h1>SHADOW STALKER</h1>
+      <p class="subtitle">Eliminate every target unseen. Strike from the shadows.</p>
+      <div class="stats-bar">
+        <div class="stat-pill"><span>🪙</span> <strong id="menu-coins">0</strong></div>
+        <div class="stat-pill"><span>⭐</span> <strong id="menu-stars">0 / 150</strong></div>
+        <div class="stat-pill"><span>🎯</span> <strong>Lvl <span id="menu-unlocked">1</span>/50</strong></div>
+      </div>
+      <div class="btn-group">
+        <button id="btn-play" class="btn btn-primary">▶ PLAY MISSION <span id="btn-play-lvl">1</span></button>
+        <button id="btn-levels" class="btn btn-secondary">🗺️ LEVEL SELECT (50)</button>
+        <button id="btn-skins" class="btn btn-secondary">🥷 ASSASSIN SKINS</button>
+        <button id="btn-daily" class="btn btn-accent">🎁 DAILY REWARD</button>
+        <button id="btn-settings" class="btn btn-ghost">⚙️ SETTINGS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL SELECT OVERLAY -->
+  <div id="levels-modal" class="overlay">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h2>SELECT MISSION (50 LEVELS)</h2>
+        <button class="close-btn" data-close="levels-modal">✕</button>
+      </div>
+      <div class="sector-tabs" id="sector-tabs"></div>
+      <div class="levels-grid" id="levels-grid"></div>
+    </div>
+  </div>
+
+  <!-- SKINS OVERLAY -->
+  <div id="skins-modal" class="overlay">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h2>ASSASSIN OPERATIVES & SUITS</h2>
+        <button class="close-btn" data-close="skins-modal">✕</button>
+      </div>
+      <div class="coin-banner">Available Balance: <span>🪙 <strong id="skins-coins">0</strong></span></div>
+      <div class="skins-grid" id="skins-grid"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS OVERLAY -->
+  <div id="settings-modal" class="overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>SETTINGS</h2>
+        <button class="close-btn" data-close="settings-modal">✕</button>
+      </div>
+      <div class="setting-row">
+        <span>Sound Effects (SFX)</span>
+        <input type="checkbox" id="toggle-sfx" checked />
+      </div>
+      <div class="setting-row">
+        <span>Background Music</span>
+        <input type="checkbox" id="toggle-music" checked />
+      </div>
+      <div class="setting-row">
+        <span>Master Volume</span>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.7" />
+      </div>
+      <div class="setting-row">
+        <span>Control Mode</span>
+        <select id="control-mode">
+          <option value="auto">Hybrid (Tap + Drag + WASD)</option>
+          <option value="tap">Tap-to-Move Only</option>
+          <option value="joystick">Virtual Joystick Only</option>
+        </select>
+      </div>
+      <button id="btn-reset-save" class="btn btn-danger">Reset All Progress</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-left">
+      <div class="hud-chip">MISSION <strong id="hud-level">1</strong></div>
+      <div class="hud-chip">TARGETS <strong id="hud-enemies">0</strong></div>
+      <div class="hud-chip">🪙 <strong id="hud-coins">0</strong></div>
+    </div>
+    <div class="hud-right">
+      <button id="btn-hud-restart" class="icon-btn" title="Restart">↻</button>
+      <button id="btn-hud-pause" class="icon-btn" title="Pause">❚❚</button>
+    </div>
+  </div>
+
+  <!-- PAUSE OVERLAY -->
+  <div id="pause-modal" class="overlay">
+    <div class="modal-card">
+      <h2>MISSION PAUSED</h2>
+      <div class="btn-group">
+        <button id="btn-resume" class="btn btn-primary">▶ RESUME</button>
+        <button id="btn-pause-restart" class="btn btn-secondary">↻ RESTART MISSION</button>
+        <button id="btn-pause-menu" class="btn btn-ghost">🏠 MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT OVERLAY -->
+  <div id="result-modal" class="overlay">
+    <div class="modal-card">
+      <div id="result-badge" class="badge">MISSION COMPLETE</div>
+      <h2 id="result-title">VICTORY</h2>
+      <div id="result-stars" class="stars-display">⭐⭐⭐</div>
+      <p id="result-desc">All targets eliminated silently.</p>
+      <div class="reward-box">Reward Earned: <strong>+<span id="result-coins">50</span> 🪙</strong></div>
+      <div class="btn-group">
+        <button id="btn-next-level" class="btn btn-primary">NEXT MISSION ▶</button>
+        <button id="btn-retry-level" class="btn btn-secondary">↻ RETRY</button>
+        <button id="btn-result-menu" class="btn btn-ghost">🏠 MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="audio.js"></script>
+  <script src="level.js"></script>
+  <script src="player.js"></script>
+  <script src="enemy.js"></script>
+  <script src="ui.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
